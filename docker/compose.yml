@@ -34,6 +34,12 @@ services:
       WORDPRESS_DB_NAME: ${DB_NAME}
       WORDPRESS_DB_USER: ${DB_USER}
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', 'http://160.22.109.184/wp-prod-sample');
+        define('WP_SITEURL', 'http://160.22.109.184/wp-prod-sample');
+        if (isset($$_SERVER['REQUEST_URI']) && strpos($$_SERVER['REQUEST_URI'], '/wp-prod-sample') !== 0) {
+          $$_SERVER['REQUEST_URI'] = '/wp-prod-sample' . $$_SERVER['REQUEST_URI'];
+        }
     volumes:
       - wp_prod_sample_html:/var/www/html
     networks:

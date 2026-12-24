@@ -21,8 +21,12 @@
 </head>
 
 <body <?php body_class(); ?>>
+
 <?php wp_body_open(); ?>
 <div id="page" class="site">
+	<div style="background:#0073aa;color:#fff;text-align:center;padding:6px;font-size:14px;">
+  CI/CD Header Test — Live from GitHub
+</div>
 	<a class="skip-link screen-reader-text" href="#content">
 		<?php
 		/* translators: Hidden accessibility text. */
@@ -35,3 +39,4 @@
 	<div id="content" class="site-content">
 		<div id="primary" class="content-area">
 			<main id="main" class="site-main">
+<h4>Testing First Change	</h4>

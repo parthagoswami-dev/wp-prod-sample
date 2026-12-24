@@ -1,0 +1,47 @@
+services:
+  wp_prod_sample_db:
+    image: mysql:8.0
+    container_name: wp_prod_sample_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - wp_prod_sample_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - wp_prod_sample_net
+
+  wp_prod_sample_app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: wp_prod_sample_app
+    restart: unless-stopped
+    depends_on:
+      wp_prod_sample_db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8086:80"
+    environment:
+      WORDPRESS_DB_HOST: wp_prod_sample_db:3306
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - wp_prod_sample_html:/var/www/html
+    networks:
+      - wp_prod_sample_net
+
+volumes:
+  wp_prod_sample_db_data:
+  wp_prod_sample_html:
+
+networks:
+  wp_prod_sample_net:

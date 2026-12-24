@@ -1,0 +1,25 @@
+name: Deploy WordPress Prod Sample
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to VPS over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -e
+            cd /var/www/wp-prod-sample
+            git fetch origin
+            git checkout main
+            git pull origin main
+            docker compose -p wp-prod-sample --env-file .env -f docker/compose.yml up -d --build --remove-orphans
+            docker image prune -f

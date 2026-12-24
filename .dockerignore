@@ -1,0 +1,7 @@
+.git
+.github
+docker
+.env
+.env.*
+wp-config.php
+wp-content/uploads

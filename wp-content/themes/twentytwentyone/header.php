@@ -25,7 +25,7 @@
 <?php wp_body_open(); ?>
 <div id="page" class="site">
 	<div style="background:#0073aa;color:#fff;text-align:center;padding:6px;font-size:14px;">
-  CI/CD Header Test — Live from GitHub Re Test
+  Staging CI/CD Header Test — Live from GitHub Re Test
 </div>
 	<a class="skip-link screen-reader-text" href="#content">
 		<?php
